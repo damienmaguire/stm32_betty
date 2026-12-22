@@ -8,6 +8,7 @@
  * ESP8266 web UI on the VCU shows PARAM / VALUE list over USART3.
  *
  * v10: Charge mode — low SOC spoof so HV ECU engine-charges in Park
+ * v11: 12 V reading uses the V1.3 divider (uauxgain, default 223.4)
  */
 #include "anain.h"
 #include "bmw_crc.h"
@@ -458,7 +459,16 @@ static void publish() {
     Param::SetInt(Param::opmode, Param::GetInt(Param::mode) + 1);
   else
     Param::SetInt(Param::opmode, 0);
-  float uaux = AnaIn::uaux.Get() * (3.3f / 4095.0f) * 9.2f; // typical zombie scale-ish
+  /* 12 V input is on PB1. V1.3 divides it with 8.2 kOhm over 1.8 kOhm.
+   * With a 3.3 V, 12-bit ADC that is about 223.4 counts per volt:
+   *   1.8 / (8.2 + 1.8) * 4095 / 3.3 = 223.4
+   * The divider is fed from the 12 V connector pin, before the reverse
+   * diode, so this reading is the incoming 12 V bus. Divide the raw ADC
+   * value by uauxgain. If a meter on that pin disagrees, trim uauxgain. */
+  float gain = Param::GetFloat(Param::uauxgain);
+  float uaux = 0;
+  if (gain > 1.0f)
+    uaux = (float)AnaIn::uaux.Get() / gain;
   Param::SetFloat(Param::uaux, uaux);
 }
 

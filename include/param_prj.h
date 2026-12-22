@@ -4,7 +4,7 @@
 #ifndef PARAM_PRJ_H_INCLUDED
 #define PARAM_PRJ_H_INCLUDED
 
-#define VER 10
+#define VER 11
 
 #define CAT_SETUP "General Setup"
 #define CAT_SENS  "Current Sensor"
@@ -35,6 +35,7 @@
   PARAM_ENTRY(CAT_MODE, bootgrace, "ms", 0, 10000, 4000, 16)                   \
   PARAM_ENTRY(CAT_MODE, chargespoof, "%", 30, 50, 40, 18)                      \
   PARAM_ENTRY(CAT_MODE, chargeceil, "%", 50, 95, 80, 19)                       \
+  PARAM_ENTRY(CAT_SETUP, uauxgain, "dig/V", 150, 280, 223.4, 20)               \
   VALUE_ENTRY(opmode, OPMODES, 2000)                                           \
   VALUE_ENTRY(udc, "V", 2001)                                                  \
   VALUE_ENTRY(idc, "A", 2002)                                                  \

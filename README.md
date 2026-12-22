@@ -57,6 +57,7 @@ Or the ESP web updater / CubeProgrammer.
 - CSC loom (Yel/Brn + Yel/Red, 5 V + GND) → CAN2
 - Hall yellow after 1k/1k → GP analog 1. Rest `ibpin` ≈ 1.21–1.25 V
 - Board 12 V from IGCT (or parked 12 V). Sleep-override jumper fitted
+- `uaux` is the 12 V pin reading. Default `uauxgain` is 223.4 counts/V for the V1.3 8.2 k / 1.8 k divider. Trim `uauxgain` if a meter disagrees, then `save`
 - `CANEN` / `CANSBY` driven in firmware
 
 
