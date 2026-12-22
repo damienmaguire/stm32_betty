@@ -4,7 +4,7 @@
 #ifndef PARAM_PRJ_H_INCLUDED
 #define PARAM_PRJ_H_INCLUDED
 
-#define VER 17
+#define VER 18
 
 #define CAT_SETUP "General Setup"
 #define CAT_SENS  "Current Sensor"
@@ -55,6 +55,7 @@
   PARAM_ENTRY(CAT_CHG, ichgzero, "V", 0, 5, 2.30, 28)                          \
   PARAM_ENTRY(CAT_CHG, ichgscale, "A/V", 0, 20, 4, 29)                         \
   PARAM_ENTRY(CAT_CHG, cpltpol, POLARITY, 0, 1, 1, 26)                         \
+  PARAM_ENTRY(CAT_SETUP, uauxgain, "dig/V", 150, 280, 223.4, 34)               \
   VALUE_ENTRY(opmode, OPMODES, 2000)                                           \
   VALUE_ENTRY(udc, "V", 2001)                                                  \
   VALUE_ENTRY(idc, "A", 2002)                                                  \
